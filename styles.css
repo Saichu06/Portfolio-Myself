@@ -1,0 +1,666 @@
+/*
+|--------------------------------------------------------------------------
+| 1. CSS Variables for Easy Theming
+|--------------------------------------------------------------------------
+*/
+
+:root {
+  /* Base Colors */
+  --color-background: #0d0d0d; /* Slightly darker than #0a0a0a */
+  --color-text-light: #ffffff;
+  --color-text-muted: rgba(255, 255, 255, 0.85);
+
+  /* Accent Colors (Red for Hover/Primary, Green for Active/Secondary) */
+  --color-primary-red: rgba(222, 50, 50, 0.85); /* Navbar Hover/Action */
+  --color-secondary-green: #66e340; /* Active State/Highlight */
+
+  /* Border & Container Colors */
+  --color-border-light: rgba(248, 237, 237, 0.15); /* Light, subtle border */
+  --color-border-green: rgba(9, 112, 33, 0.9); /* Primary Green border */
+  --color-container-bg: rgba(
+    255,
+    255,
+    255,
+    0.08
+  ); /* Transparent container background */
+
+  /* Typography */
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+/*
+|--------------------------------------------------------------------------
+| 2. Global Reset and Base Styles
+|--------------------------------------------------------------------------
+*/
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('watermark.png') center center no-repeat;
+    background-size: contain;
+    opacity: 0.05; /* adjust lightness */
+    z-index: -1; /* behind all content */
+    pointer-events: none; /* so it doesn’t block clicks */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-background);
+  color: var(--color-text-light);
+  min-height: 100vh;
+  scroll-behavior: smooth;
+  line-height: 1.6; /* Improved overall body line height */
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+/*
+|--------------------------------------------------------------------------
+| 3. Section Layouts (Hero and About)
+|--------------------------------------------------------------------------
+*/
+
+.hero,
+.about-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center; /* Center content vertically */
+  /* Add horizontal padding to the section itself for small screens */
+  padding: 60px 20px;
+}
+
+.hero .row,
+.about-section .row {
+  width: 100%;
+}
+
+/*
+|--------------------------------------------------------------------------
+| 4. Custom Navigation Bar (Navbar)
+|--------------------------------------------------------------------------
+*/
+
+.navbar {
+  background-color: transparent !important;
+}
+
+.custom-nav {
+  background-color: var(--color-container-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: 50px;
+  padding: 12px 40px; /* Refined padding */
+  margin: 20px auto 40px auto;
+  display: flex;
+  gap: 15px;
+  width: fit-content;
+  box-shadow: 0 4px 15px rgba(8, 87, 215, 0.587);
+  transition: all 0.3s ease;
+}
+
+.custom-nav:hover {
+  box-shadow: 0 4px 20px rgba(222, 50, 50, 0.2); /* Subtle glow on nav container hover */
+}
+
+.custom-nav .nav-link {
+  color: var(--color-text-light);
+  padding: 8px 18px;
+  border-radius: 40px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  text-decoration: none; /* Ensure no default underline */
+}
+
+.custom-nav .nav-link:hover {
+  background-color: var(--color-primary-red);
+  color: var(--color-text-light);
+  box-shadow: 0 0 10px rgba(222, 50, 50, 0.5);
+}
+
+.custom-nav .nav-link.active {
+  color: var(--color-secondary-green);
+  background-color: rgba(102, 227, 64, 0.15); /* Subtle background for active */
+  font-weight: 600;
+}
+
+/*
+|--------------------------------------------------------------------------
+| 5. Hero Section Elements
+|--------------------------------------------------------------------------
+*/
+
+.hero-circle {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 50%;
+  /* Accent color border for visual focus */
+  border: 5px solid var(--color-secondary-green);
+  box-shadow: 0 0 25px rgba(102, 227, 64, 0.4);
+  transition: transform 0.4s ease;
+}
+
+.hero-circle:hover {
+  transform: scale(1.05); /* Increased zoom for impact */
+  box-shadow: 0 0 35px var(--color-secondary-green);
+}
+
+/* Specific text styles for Hero */
+.greeting {
+  font-size: 3.5rem; /* Base size */
+  font-weight: 800;
+}
+.subtitle {
+  font-size: 1.25rem;
+  color: var(--color-text-muted);
+}
+
+/*
+|--------------------------------------------------------------------------
+| 6. About Section Elements
+|--------------------------------------------------------------------------
+*/
+
+.about-title {
+  /* Responsive font size for the section title */
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  margin-bottom: 40px;
+  background-color: var(--color-container-bg);
+  border: 2px solid var(--color-border-green);
+  border-radius: 50px;
+  padding: 15px 35px;
+  display: inline-block;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-secondary-green);
+}
+
+.about-text {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin-bottom: 30px;
+  color: var(--color-text-muted);
+  text-align: left;
+}
+
+.about-image {
+  max-width: 100%;
+  border-radius: 20px; /* Moderately rounded corners */
+  border: 3px solid var(--color-border-green);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+  transition: transform 0.4s ease;
+}
+
+.about-image:hover {
+  transform: translateY(-5px); /* Lift effect on hover */
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+}
+
+.skills-section {
+  min-height: 100vh;
+  padding: 50px 30px;
+}
+
+.section-header {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  font-weight: 600;
+  margin-bottom: 40px;
+  background-color: #6c6b6b7b;
+  border: 2px solid green;
+  border-radius: 50px;
+  padding: 15px 35px;
+  display: inline-block;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-secondary-green);
+}
+
+.section-header:hover {
+  color: rgb(87, 102, 235);
+  transition: transform 2s ease;
+}
+
+.skills-box,
+.education-box {
+  background-color: var(--color-container-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: 20px;
+  padding: 40px;
+  transition: transform 0.5s ease;
+  cursor: alias;
+}
+
+.skills-box:hover,
+.education-box:hover {
+  border-color: rgb(18, 91, 227);
+}
+
+.education-item:hover {
+  background-color: rgba(102, 227, 64, 0.05);
+  transform: translateX(10px);
+}
+
+.education-item:last-child {
+  margin-bottom: 0;
+}
+
+.degree {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-text-light);
+  margin-bottom: 8px;
+}
+
+.duration {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+.institution {
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+  margin-bottom: 8px;
+}
+
+.grade {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-secondary-green);
+}
+
+.skill-item {
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.education-item {
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.projects-section {
+  min-height: 100vh;
+  padding: 80px 20px;
+}
+
+.projects-main-title {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 60px;
+  background-color: var(--color-container-bg);
+  border: 2px solid var(--color-border-green);
+  border-radius: 50px;
+  padding: 20px 50px;
+  display: inline-block;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--color-secondary-green);
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.project-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* ← This crops the image */
+  transition: transform 0.4s ease;
+}
+.project-card {
+  background-color: var(--color-container-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--color-border-green);
+  box-shadow: 0 15px 40px rgba(102, 227, 64, 0.2);
+}
+
+.project-image-wrapper {
+  height: 200px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card:hover .project-image {
+  transform: scale(1.1);
+}
+
+.project-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.project-card:hover .project-overlay {
+  opacity: 1;
+}
+
+.project-link:hover {
+  background-color: var(--color-primary-red);
+  color: var(--color-text-light);
+  transform: scale(1.05);
+}
+
+.project-content {
+  padding: 25px;
+}
+
+.project-footer {
+  border-top: 1px solid var(--color-border-light);
+  padding-top: 15px;
+  margin-top: auto;
+  text-align: center; /* ← Add this line */
+}
+.project-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-secondary-green);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+.tech-badge {
+  background-color: rgba(102, 227, 64, 0.15);
+  color: var(--color-secondary-green);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(102, 227, 64, 0.3);
+  transition: all 0.3s ease;
+}
+
+.tech-badge:hover {
+  background-color: var(--color-secondary-green);
+  color: var(--color-background);
+}
+
+.experience-section {
+  min-height: 100vh;
+  padding: 80px 20px;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 50px;
+  margin-top: 40px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(
+    to bottom,
+    var(--color-secondary-green),
+    rgba(102, 227, 64, 0.3)
+  );
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 50px;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -43px;
+  top: 5px;
+  width: 16px;
+  height: 16px;
+  background-color: var(--color-secondary-green);
+  border: 3px solid var(--color-background);
+  border-radius: 50%;
+  box-shadow: 0 0 15px;
+}
+
+.timeline-content {
+  background-color: var(--color-container-bg);
+  border: 2px solid var(--color-border-light);
+  border-left: 1px solid var(--color-secondary-green);
+  border-radius: 15px;
+  padding: 25px 30px;
+}
+
+.timeline-content:hover {
+  border-left-color: var(--color-primary-red);
+  box-shadow: 0 10px 30px rgba(102, 227, 64, 0.15);
+  transform: translateX(5px);
+}
+
+.experience-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--color-secondary-green);
+}
+
+.experience-duration {
+  font-size: 0.95rem;
+  color: #4d9aff;
+  margin-bottom: 10px;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.experience-description {
+  margin: 0;
+  padding-left: 20px;
+  list-style-type: none;
+}
+.experience-description li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--color-secondary-green);
+  font-size: 1.2rem;
+  margin-left: 6px;
+}
+
+.cert-btn {
+  margin: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+
+
+/*
+|--------------------------------------------------------------------------
+| 7. Responsiveness (Media Queries)
+|--------------------------------------------------------------------------
+*/
+
+.github {
+  margin: 20px;
+  position: fixed; /* Stays fixed even when scrolling */
+  bottom: 20px; /* Distance from the bottom */
+  left: 50%; /* Center horizontally */
+  transform: translateX(-50%); /* Adjust exact center */
+}
+
+
+
+@media (max-width: 768px) {
+  .projects-section {
+    padding: 60px 15px;
+  }
+
+  .projects-main-title {
+    font-size: 2rem;
+    padding: 15px 30px;
+    margin-bottom: 40px;
+  }
+
+  .project-card {
+    margin-bottom: 30px;
+  }
+
+  .project-image-wrapper {
+    height: 200px;
+  }
+
+  .project-title {
+    font-size: 1.3rem;
+  }
+
+  .project-description {
+    font-size: 0.95rem;
+  }
+}
+/* Responsive adjustments for Skills & Education */
+@media (max-width: 768px) {
+  .skills-box,
+  .education-box {
+    padding: 25px;
+  }
+
+  .section-header {
+    font-size: 1.75rem;
+    padding: 12px 25px;
+    text-align: center;
+    display: block;
+  }
+
+  .skill-category,
+  .degree {
+    font-size: 1.1rem;
+  }
+
+  .skill-text,
+  .institution {
+    font-size: 0.95rem;
+  }
+}
+/* Medium Screens (Bootstrap md: ≤768px) */
+@media (max-width: 768px) {
+  .custom-nav {
+    padding: 10px 20px;
+    gap: 8px;
+    flex-wrap: wrap; /* Allow nav items to wrap */
+    justify-content: center;
+    width: 90%; /* Take up more width on smaller screens */
+  }
+
+  .custom-nav .nav-link {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+
+  /* Hero Text Adjustments */
+  .greeting {
+    font-size: 2.5rem !important;
+    text-align: center;
+  }
+  .subtitle {
+    font-size: 1rem !important;
+    text-align: center;
+  }
+
+  .hero-circle {
+    width: 200px;
+    height: 200px;
+    margin: 30px auto; /* Center the circle image */
+  }
+
+  /* About Section Adjustments */
+  .about-title {
+    font-size: 2rem;
+    text-align: center;
+    margin: 0 auto 30px auto;
+  }
+
+  .about-text {
+    font-size: 1rem;
+    text-align: center; /* Center about text on mobile */
+  }
+}
+
+/* Small Screens (Bootstrap sm: ≤576px) */
+@media (max-width: 576px) {
+  .custom-nav {
+    padding: 8px 10px;
+    gap: 5px;
+    width: 95%;
+  }
+
+  .custom-nav .nav-link {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+  }
+
+  .greeting {
+    font-size: 2rem !important;
+  }
+
+  .subtitle {
+    font-size: 0.9rem !important;
+  }
+
+  .btn-lg {
+    font-size: 0.85rem;
+    padding: 10px 15px;
+  }
+
+  .hero-circle {
+    width: 150px;
+    height: 150px;
+    border-width: 3px;
+  }
+
+  .about-title {
+    font-size: 1.5rem;
+    padding: 10px 15px;
+  }
+}
